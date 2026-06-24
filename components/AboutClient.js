@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Rubik:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
+'use client';
+import { useEffect } from 'react';
+
+const CSS = `
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;overflow-x:clip;}
   body{margin:0;background:#0d1320;color:#edeff3;font-family:'Rubik',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
@@ -55,33 +45,34 @@
   @media (max-width:520px){.ast-foot-grid{grid-template-columns:1fr;gap:32px;}}
   @media (max-width:600px){.ast-hbr{display:none;}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}.ast-reveal{opacity:1!important;transform:none!important;}}
-</style>
-</helmet>
+`;
+
+const HTML = `
 <div data-screen-label="Astrello — About" style="position:relative;width:100%;background:#0d1320;color:#edeff3;font-family:'Rubik',sans-serif;">
 
   <!-- ============ NAV ============ -->
   <header style="position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 16px;pointer-events:none;">
     <nav style="position:relative;pointer-events:auto;width:100%;max-width:1024px;height:58px;display:flex;align-items:center;gap:8px;padding:0 9px 0 21px;border-radius:9999px;background:rgba(13,19,32,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(36,48,68,0.6);">
-      <a href="Astrello.dc.html#top" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+      <a href="/#top" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
         <span style="display:inline-flex;width:21px;height:21px;color:#c9a45c;">
           <svg viewBox="0 0 25 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M 10.816 0.006 L 15.17 8.287 L 0 23.999 Z"></path><path d="M 20.162 17.555 L 24.361 23.999 L 16.602 23.999 L 11.126 14.324 Z"></path></svg>
         </span>
         <span style="font-weight:600;font-size:18.4px;letter-spacing:-0.18px;color:#edeff3;">Astrello</span>
       </a>
       <div class="ast-nav-links" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:30px;">
-        <a class="ast-navlink" href="Astrello.dc.html#platform">Platform</a>
-        <a class="ast-navlink" href="Astrello.dc.html#audiences">Who it's for</a>
-        <a class="ast-navlink" href="Astrello.dc.html#proof">Proof</a>
-        <a class="ast-navlink ast-current" href="About.dc.html">About</a>
+        <a class="ast-navlink" href="/#platform">Platform</a>
+        <a class="ast-navlink" href="/#audiences">Who it's for</a>
+        <a class="ast-navlink" href="/#proof">Proof</a>
+        <a class="ast-navlink ast-current" href="/about">About</a>
       </div>
-      <a class="ast-cta" href="Astrello.dc.html#demo" style="margin-left:auto;display:flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:14px;font-weight:500;text-decoration:none;">Book a demo</a>
+      <a class="ast-cta" href="/#demo" style="margin-left:auto;display:flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:14px;font-weight:500;text-decoration:none;">Book a demo</a>
     </nav>
   </header>
 
   <!-- ============ HERO ============ -->
   <section data-hero style="position:relative;width:100%;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:default;">
     <div data-hero-bg style="position:absolute;inset:-48px;will-change:transform;">
-      <video data-hero-video autoplay="" muted="" loop="" playsinline="" poster="assets/hero-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;"><source src="assets/hero.av1.mp4" type="video/mp4"></video>
+      <video data-hero-video autoplay="" muted="" loop="" playsinline="" poster="/assets/hero-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;"><source src="/assets/hero.av1.mp4" type="video/mp4"></video>
     </div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,28,0.62) 0%,rgba(11,16,28,0.46) 52%,rgba(11,16,28,0.2) 80%,#0d1320 100%);"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(72% 60% at 50% 44%,rgba(6,10,18,0.74) 0%,rgba(6,10,18,0.4) 48%,rgba(6,10,18,0) 78%);"></div>
@@ -92,8 +83,8 @@
       <h1 class="ast-reveal" style="margin:0;font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(36px,5.4vw,68px);line-height:1.06;letter-spacing:-1.8px;color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,0.45);">When teams know what matters, <br class="ast-hbr"><span style="color:#c9a45c;">care moves faster.</span></h1>
       <p class="ast-reveal" style="margin:26px auto 0;max-width:660px;font-weight:300;font-size:18px;line-height:1.625;color:#b8c0cc;text-shadow:0 1px 12px rgba(0,0,0,0.5);">Astrello is the team behind Care Compass — operators who carried value-based risk for more than a decade, then built the population health platform we wished we'd had. This is how it started, and what we stand for.</p>
       <div class="ast-reveal" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px;">
-        <a class="ast-cta" href="Astrello.dc.html#demo" style="display:flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book a demo</a>
-        <a class="ast-ghost" href="Astrello.dc.html#top" style="display:flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">
+        <a class="ast-cta" href="/#demo" style="display:flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book a demo</a>
+        <a class="ast-ghost" href="/#top" style="display:flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 8h-9M7.5 4l-4 4 4 4" stroke="#edeff3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           Back to home
         </a>
@@ -196,8 +187,8 @@
       <h2 class="ast-h2 ast-reveal" style="margin-top:22px;">See Care Compass on your own population.</h2>
       <p class="ast-reveal" style="max-width:600px;margin:22px auto 0;font-size:18px;line-height:1.6;color:#b8c0cc;">Thirty minutes, your data, no slideware — a walkthrough run by the people who carried the risk.</p>
       <div class="ast-reveal" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:34px;">
-        <a class="ast-cta" href="Astrello.dc.html#demo" style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book your free demo</a>
-        <a class="ast-ghost" href="Astrello.dc.html#platform" style="display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">Explore the platform
+        <a class="ast-cta" href="/#demo" style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book your free demo</a>
+        <a class="ast-ghost" href="/#platform" style="display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">Explore the platform
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="#edeff3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
       </div>
@@ -215,17 +206,17 @@
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Platform</div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
-            <a class="ast-flink" href="Astrello.dc.html#platform">Command center</a>
-            <a class="ast-flink" href="Astrello.dc.html#intelligence">Care Compass GPT</a>
-            <a class="ast-flink" href="Astrello.dc.html#audiences">Who it's for</a>
-            <a class="ast-flink" href="Astrello.dc.html#proof">Proof</a>
+            <a class="ast-flink" href="/#platform">Command center</a>
+            <a class="ast-flink" href="/#intelligence">Care Compass GPT</a>
+            <a class="ast-flink" href="/#audiences">Who it's for</a>
+            <a class="ast-flink" href="/#proof">Proof</a>
           </div>
         </div>
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Company</div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
-            <a class="ast-flink" href="About.dc.html">About</a>
-            <a class="ast-flink" href="Astrello.dc.html#demo">Book a demo</a>
+            <a class="ast-flink" href="/about">About</a>
+            <a class="ast-flink" href="/#demo">Book a demo</a>
             <a class="ast-flink" href="mailto:support@astrello.ai">Email support@astrello.ai</a>
             <a class="ast-flink" href="tel:5614760400">(561) 476-0400</a>
           </div>
@@ -244,8 +235,9 @@
   </footer>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+`;
+
+class DCLogic {}
 class Component extends DCLogic {
   componentDidMount() {
     this.setupReveal();
@@ -430,6 +422,17 @@ class Component extends DCLogic {
     }, 1000);
   }
 }
-</script>
-</body>
-</html>
+
+export default function AboutClient() {
+  useEffect(() => {
+    const instance = new Component();
+    instance.componentDidMount();
+    return () => instance.componentWillUnmount();
+  }, []);
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div dangerouslySetInnerHTML={{ __html: HTML }} />
+    </>
+  );
+}
