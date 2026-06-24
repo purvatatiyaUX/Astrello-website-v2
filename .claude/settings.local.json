@@ -8,7 +8,10 @@
       "Bash(git init *)",
       "Bash(git remote *)",
       "Bash(git add *)",
-      "Bash(git commit -m 'Initial commit: Astrello website *)"
+      "Bash(git commit -m 'Initial commit: Astrello website *)",
+      "Bash(git push *)",
+      "Bash(gh auth *)",
+      "Bash(gh --version)"
     ]
   }
 }
