@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Rubik:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
+'use client';
+import { useEffect } from 'react';
+
+const CSS = `
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;overflow-x:clip;}
   body{margin:0;background:#0d1320;color:#edeff3;font-family:'Rubik',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
@@ -133,24 +123,25 @@
   @media (max-width:760px){.ast-mcta{display:flex;}.ast-float{display:none;}}
   @media (max-width:540px){.ast-form-grid{grid-template-columns:1fr;}.ast-modal-card{padding:28px 20px 24px;}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}.ast-reveal{opacity:1!important;transform:none!important;}}
-</style>
-</helmet>
+`;
+
+const HTML = `
 <div data-screen-label="Astrello — Product" style="position:relative;width:100%;background:#0d1320;color:#edeff3;font-family:'Rubik',sans-serif;">
 
   <!-- ============ NAV ============ -->
   <header style="position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 16px;pointer-events:none;">
     <nav style="position:relative;pointer-events:auto;width:100%;max-width:1024px;height:58px;display:flex;align-items:center;gap:8px;padding:0 9px 0 21px;border-radius:9999px;background:rgba(13,19,32,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(36,48,68,0.6);">
-      <a href="Astrello.dc.html#top" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+      <a href="/#top" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
         <span style="display:inline-flex;width:21px;height:21px;color:#c9a45c;">
           <svg viewBox="0 0 25 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M 10.816 0.006 L 15.17 8.287 L 0 23.999 Z"></path><path d="M 20.162 17.555 L 24.361 23.999 L 16.602 23.999 L 11.126 14.324 Z"></path></svg>
         </span>
         <span style="font-weight:600;font-size:18.4px;letter-spacing:-0.18px;color:#edeff3;">Astrello</span>
       </a>
       <div class="ast-nav-links" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:30px;">
-        <a class="ast-navlink ast-current" href="Product.dc.html">Product</a>
-        <a class="ast-navlink" href="Astrello.dc.html#audiences">Who it's for</a>
-        <a class="ast-navlink" href="Astrello.dc.html#proof">Proof</a>
-        <a class="ast-navlink" href="About.dc.html">About</a>
+        <a class="ast-navlink ast-current" href="/product">Product</a>
+        <a class="ast-navlink" href="/#audiences">Who it's for</a>
+        <a class="ast-navlink" href="/#proof">Proof</a>
+        <a class="ast-navlink" href="/about">About</a>
       </div>
       <a class="ast-cta" href="#demo" style="margin-left:auto;display:flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:14px;font-weight:500;text-decoration:none;">Book a demo</a>
     </nav>
@@ -481,22 +472,22 @@
       <p class="ast-reveal" style="max-width:760px;margin:22px auto 0;font-weight:300;font-size:18px;line-height:1.625;color:#b8c0cc;">Every workflow runs on infrastructure that meets the standards value-based care organizations are held to — with PHI safeguarded end to end.</p>
       <div class="ast-cert-grid" style="margin-top:56px;">
         <div class="ast-cert ast-card ast-reveal" style="padding:32px 22px 28px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="assets/cert-hipaa.png" alt="HIPAA compliance badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
+          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="/assets/cert-hipaa.png" alt="HIPAA compliance badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
           <div style="margin-top:20px;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">HIPAA</div>
           <p style="margin:8px 0 0;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Protected health information safeguarded across every workflow.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:32px 22px 28px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="assets/cert-hitrust.png" alt="HITRUST CSF certified badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
+          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="/assets/cert-hitrust.png" alt="HITRUST CSF certified badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
           <div style="margin-top:20px;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">HITRUST</div>
           <p style="margin:8px 0 0;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Certified against the HITRUST CSF risk-management framework.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:32px 22px 28px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="assets/cert-soc2.png" alt="AICPA SOC 2 report badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
+          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="/assets/cert-soc2.png" alt="AICPA SOC 2 report badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
           <div style="margin-top:20px;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">AICPA SOC 2</div>
           <p style="margin:8px 0 0;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Independently audited controls for security and availability.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:32px 22px 28px;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="assets/cert-ncqa-hedis.png" alt="NCQA Certified HEDIS Measures badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
+          <div style="width:104px;height:104px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;"><img src="/assets/cert-ncqa-hedis.png" alt="NCQA Certified HEDIS Measures badge" width="74" height="74" style="display:block;width:74px;height:74px;object-fit:contain;"></div>
           <div style="margin-top:20px;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">NCQA / HEDIS</div>
           <p style="margin:8px 0 0;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Quality measurement aligned to NCQA HEDIS standards.</p>
         </div>
@@ -579,16 +570,16 @@
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Platform</div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
-            <a class="ast-flink" href="Product.dc.html">Product</a>
+            <a class="ast-flink" href="/product">Product</a>
             <a class="ast-flink" href="#modules">Modules</a>
-            <a class="ast-flink" href="Astrello.dc.html#intelligence">Care Compass GPT</a>
-            <a class="ast-flink" href="Astrello.dc.html#audiences">Who it's for</a>
+            <a class="ast-flink" href="/#intelligence">Care Compass GPT</a>
+            <a class="ast-flink" href="/#audiences">Who it's for</a>
           </div>
         </div>
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Company</div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
-            <a class="ast-flink" href="About.dc.html">About</a>
+            <a class="ast-flink" href="/about">About</a>
             <a class="ast-flink" href="#demo">Book a demo</a>
             <a class="ast-flink" href="mailto:support@astrello.ai">Email support@astrello.ai</a>
             <a class="ast-flink" href="tel:5614760400">(561) 476-0400</a>
@@ -688,8 +679,9 @@
   </div>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+`;
+
+class DCLogic {}
 class Component extends DCLogic {
   componentDidMount() {
     this.setupMarquee();
@@ -941,6 +933,17 @@ class Component extends DCLogic {
     });
   }
 }
-</script>
-</body>
-</html>
+
+export default function ProductClient() {
+  useEffect(() => {
+    const instance = new Component();
+    instance.componentDidMount();
+    return () => instance.componentWillUnmount();
+  }, []);
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div dangerouslySetInnerHTML={{ __html: HTML }} />
+    </>
+  );
+}

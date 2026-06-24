@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Rubik:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
+'use client';
+import { useEffect } from 'react';
+
+const CSS = `
   image-slot#team-photo{display:block;width:100%;height:100%;}
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -163,8 +153,9 @@
   @media (max-width:900px){.ast-team-grid{grid-template-columns:1fr;gap:34px;}.ast-team-media{height:320px!important;}}
   @media (max-width:540px){.ast-form-grid{grid-template-columns:1fr;}.ast-modal-card{padding:28px 20px 24px;}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}.ast-reveal,.ast-panel{opacity:1!important;transform:none!important;}}
-</style>
-</helmet>
+`;
+
+const HTML = `
 <div data-screen-label="Astrello — Care Compass home" style="position:relative;width:100%;background:#0d1320;color:#edeff3;font-family:'Rubik',sans-serif;">
 
   <!-- ============ NAV ============ -->
@@ -180,7 +171,7 @@
         <a class="ast-navlink" href="#platform">Platform</a>
         <a class="ast-navlink" href="#audiences">Who it's for</a>
         <a class="ast-navlink" href="#proof">Proof</a>
-        <a class="ast-navlink" href="About.dc.html">About</a>
+        <a class="ast-navlink" href="/about">About</a>
       </div>
       <a class="ast-cta" href="#demo" style="margin-left:auto;display:flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:14px;font-weight:500;text-decoration:none;">Book a demo</a>
     </nav>
@@ -188,7 +179,7 @@
 
   <!-- ============ HERO ============ -->
   <section id="top" style="position:relative;width:100%;min-height:760px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-    <video autoplay="" muted="" loop="" playsinline="" poster="assets/hero-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><source src="assets/hero.av1.mp4" type="video/mp4"></video>
+    <video autoplay="" muted="" loop="" playsinline="" poster="/assets/hero-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><source src="/assets/hero.av1.mp4" type="video/mp4"></video>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,28,0.5) 0%,rgba(11,16,28,0.34) 50%,rgba(11,16,28,0.14) 78%,rgba(11,16,28,0) 90%,#0d1320 100%);"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(72% 60% at 50% 43%,rgba(6,10,18,0.74) 0%,rgba(6,10,18,0.42) 46%,rgba(6,10,18,0) 76%);"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,#000 0%,rgba(0,0,0,0) 75%);opacity:.18;mix-blend-mode:multiply;"></div>
@@ -612,7 +603,7 @@
           <p class="ast-reveal" style="margin:26px 0 0;font-size:16px;line-height:1.7;color:#b8c0cc;max-width:600px;">Care Compass was not built by a software company guessing at clinical workflows. It was built inside a network that has managed more than 250,000 lives across MSSP, Enhanced, and ACO REACH since 2012, by the team accountable for its performance.</p>
           <p class="ast-reveal" style="margin:20px 0 0;font-size:16px;line-height:1.7;color:#b8c0cc;max-width:600px;">We ran the network first. We carried the risk, chased the gaps, and lived the last-mile problem every day. Then we hardened the platform across more than 250,000 lives before anyone tried to sell it. By the time Care Compass left the building, it had already proven itself in the one place that matters: real performance, on real contracts.</p>
           <div class="ast-reveal" style="margin-top:32px;">
-            <a class="ast-ghost" href="About.dc.html" style="display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:15px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">Know more
+            <a class="ast-ghost" href="/about" style="display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:15px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">Know more
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="#edeff3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </a>
           </div>
@@ -701,28 +692,28 @@
       <div class="ast-cert-grid" style="margin-top:60px;">
         <div class="ast-cert ast-card ast-reveal" style="padding:36px 22px 30px;display:flex;flex-direction:column;align-items:center;">
           <div class="ast-cert-plinth" style="width:124px;height:124px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;">
-            <img src="assets/cert-hipaa.png" alt="HIPAA compliance badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
+            <img src="/assets/cert-hipaa.png" alt="HIPAA compliance badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
           </div>
           <div style="margin-top:24px;font-family:'Rubik',sans-serif;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">HIPAA</div>
           <p style="margin:9px 0 0;font-family:'Rubik',sans-serif;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Protected health information safeguarded across every workflow.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:36px 22px 30px;display:flex;flex-direction:column;align-items:center;">
           <div class="ast-cert-plinth" style="width:124px;height:124px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;">
-            <img src="assets/cert-hitrust.png" alt="HITRUST CSF certified badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
+            <img src="/assets/cert-hitrust.png" alt="HITRUST CSF certified badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
           </div>
           <div style="margin-top:24px;font-family:'Rubik',sans-serif;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">HITRUST</div>
           <p style="margin:9px 0 0;font-family:'Rubik',sans-serif;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Certified against the HITRUST CSF risk-management framework.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:36px 22px 30px;display:flex;flex-direction:column;align-items:center;">
           <div class="ast-cert-plinth" style="width:124px;height:124px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;">
-            <img src="assets/cert-soc2.png" alt="AICPA SOC 2 service organization control report badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
+            <img src="/assets/cert-soc2.png" alt="AICPA SOC 2 service organization control report badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
           </div>
           <div style="margin-top:24px;font-family:'Rubik',sans-serif;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">AICPA SOC 2</div>
           <p style="margin:9px 0 0;font-family:'Rubik',sans-serif;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Independently audited controls for security and availability.</p>
         </div>
         <div class="ast-cert ast-card ast-reveal" style="padding:36px 22px 30px;display:flex;flex-direction:column;align-items:center;">
           <div class="ast-cert-plinth" style="width:124px;height:124px;border-radius:50%;background:radial-gradient(62% 62% at 50% 40%,rgba(201,164,92,0.05),rgba(201,164,92,0));box-shadow:inset 0 0 0 1px #243044;display:flex;align-items:center;justify-content:center;">
-            <img src="assets/cert-ncqa-hedis.png" alt="NCQA Certified HEDIS Measures badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
+            <img src="/assets/cert-ncqa-hedis.png" alt="NCQA Certified HEDIS Measures badge" width="86" height="86" style="display:block;width:86px;height:86px;object-fit:contain;">
           </div>
           <div style="margin-top:24px;font-family:'Rubik',sans-serif;font-weight:500;font-size:16px;letter-spacing:-0.2px;color:#edeff3;">NCQA / HEDIS</div>
           <p style="margin:9px 0 0;font-family:'Rubik',sans-serif;font-weight:300;font-size:13px;line-height:1.55;color:#8b95a5;">Quality measurement aligned to NCQA HEDIS standards.</p>
@@ -877,8 +868,9 @@
   </div>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+`;
+
+class DCLogic {}
 class Component extends DCLogic {
   componentDidMount() {
     this.setupHeroVideo();
@@ -1357,6 +1349,17 @@ class Component extends DCLogic {
     if (mq.addEventListener) mq.addEventListener('change', update);
   }
 }
-</script>
-</body>
-</html>
+
+export default function HomeClient() {
+  useEffect(() => {
+    const instance = new Component();
+    instance.componentDidMount();
+    return () => instance.componentWillUnmount();
+  }, []);
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div dangerouslySetInnerHTML={{ __html: HTML }} />
+    </>
+  );
+}
